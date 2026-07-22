@@ -1,77 +1,299 @@
-YC
-Your Call
-Dashboard
-Needs
-Calendar
-Roster
-MT
-Ministry Team
-Welcome back, Ministry Team.
-Here's what's happening across your ministries this week.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Call — Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Public Sans','system-ui','sans-serif'], display: ['Manrope','system-ui','sans-serif'] },
+        colors: {
+          brand: { 50:'#eef1fd', 100:'#dfe3fb', 400:'#6d7cd6', 500:'#4e5bc4', 600:'#3f4aa8', 700:'#333c8a' },
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { background:#fafaf8; }
+</style>
+</head>
+<body class="font-sans text-slate-800 min-h-screen flex flex-col">
 
-Next Service
-5
-days away
-Sun, Aug 2 · 9:00 AM Worship Gathering
+<!-- HEADER -->
+<header class="sticky top-0 z-10 bg-white/95 border-b border-slate-200 px-6 md:px-12 py-4 flex items-center justify-between">
+  <div class="flex items-center gap-9">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-[9px] bg-brand-600 flex items-center justify-center text-white font-display font-extrabold text-[13px]">YC</div>
+      <span class="font-display font-extrabold text-lg tracking-tight">Your Call</span>
+    </div>
+    <nav class="hidden md:flex gap-1">
+      <a href="#" class="text-sm font-semibold px-4 py-2 rounded-lg bg-brand-50 text-slate-800">Dashboard</a>
+      <a href="#" class="text-sm font-semibold px-4 py-2 rounded-lg text-slate-500 hover:bg-slate-50">Needs</a>
+      <a href="#" class="text-sm font-semibold px-4 py-2 rounded-lg text-slate-500 hover:bg-slate-50">Calendar</a>
+      <a href="#" class="text-sm font-semibold px-4 py-2 rounded-lg text-slate-500 hover:bg-slate-50">Roster</a>
+    </nav>
+  </div>
+  <div class="flex items-center gap-4">
+    <span class="w-2.5 h-2.5 rounded-full bg-red-500 ring-2 ring-white"></span>
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-full bg-brand-100 flex items-center justify-center text-xs font-bold text-brand-700">MT</div>
+      <span class="text-sm font-semibold text-slate-700 hidden sm:inline">Ministry Team</span>
+    </div>
+  </div>
+</header>
 
-Open Needs
-5
-active call-outs
-12 volunteer spots still to fill
+<main class="max-w-[1400px] w-full mx-auto px-6 md:px-12 py-10 flex flex-col gap-14">
 
-This Week
-3
-ministry events
-Youth Retreat, Tech Training, Outreach Day
+  <!-- HERO -->
+  <section class="flex flex-col gap-6">
+    <div>
+      <h1 class="font-display font-extrabold text-3xl tracking-tight mb-1">Welcome back, Ministry Team.</h1>
+      <p class="text-slate-500 text-[15px]">Here's what's happening across your ministries this week.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <span class="inline-block text-[11px] font-bold uppercase tracking-wide text-brand-600 bg-brand-50 px-2.5 py-1 rounded-full">Next Service</span>
+        <div class="flex items-baseline gap-2 mt-3.5">
+          <span class="font-display font-extrabold text-4xl leading-none">5</span>
+          <span class="text-sm font-semibold text-slate-500">days away</span>
+        </div>
+        <p class="mt-2.5 text-[13px] text-slate-500">Sun, Aug 2 · 9:00 AM Worship Gathering</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <span class="inline-block text-[11px] font-bold uppercase tracking-wide text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full">Open Needs</span>
+        <div class="flex items-baseline gap-2 mt-3.5">
+          <span class="font-display font-extrabold text-4xl leading-none">5</span>
+          <span class="text-sm font-semibold text-slate-500">active call-outs</span>
+        </div>
+        <p class="mt-2.5 text-[13px] text-slate-500">12 volunteer spots still to fill</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <span class="inline-block text-[11px] font-bold uppercase tracking-wide text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full">This Week</span>
+        <div class="flex items-baseline gap-2 mt-3.5">
+          <span class="font-display font-extrabold text-4xl leading-none">3</span>
+          <span class="text-sm font-semibold text-slate-500">ministry events</span>
+        </div>
+        <p class="mt-2.5 text-[13px] text-slate-500">Youth Retreat, Tech Training, Outreach Day</p>
+      </div>
+    </div>
+  </section>
 
-Answering The Call
-Open ministry needs across your church community.
+  <!-- NEEDS BOARD -->
+  <section class="flex flex-col gap-5">
+    <div class="flex items-end justify-between gap-4 flex-wrap">
+      <div>
+        <h2 class="font-display font-extrabold text-[22px] tracking-tight mb-1">Answering The Call</h2>
+        <p class="text-sm text-slate-500">Open ministry needs across your church community.</p>
+      </div>
+      <div id="needsSortGroup" class="flex gap-1.5 bg-slate-100 p-1 rounded-lg">
+        <button data-sort="urgency" class="sort-btn text-[13px] font-bold px-3.5 py-2 rounded-md">By Urgency</button>
+        <button data-sort="progress" class="sort-btn text-[13px] font-bold px-3.5 py-2 rounded-md">By Progress</button>
+      </div>
+    </div>
+    <div id="needsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+  </section>
 
-By Urgency
-By Progress
-{{ n.category }}
-{{ n.urgency }}
-{{ n.title }}
-{{ n.desc }}
+  <!-- CALENDAR -->
+  <section class="flex flex-col gap-5">
+    <div class="flex items-end justify-between gap-4 flex-wrap">
+      <div>
+        <h2 class="font-display font-extrabold text-[22px] tracking-tight mb-1">Shared Ministry Calendar</h2>
+        <p class="text-sm text-slate-500">Rehearsals, service shifts, and events across your teams.</p>
+      </div>
+      <div class="flex gap-2.5">
+        <button class="border border-slate-300 bg-white font-bold text-[13px] px-4 py-2.5 rounded-lg text-slate-700 hover:bg-slate-50">Request Shift Swap</button>
+        <button class="bg-brand-600 text-white font-bold text-[13px] px-4 py-2.5 rounded-lg hover:bg-brand-700">Sync to My Calendar</button>
+      </div>
+    </div>
+    <div id="calendarTabs" class="flex gap-2 flex-wrap"></div>
+    <div id="eventsList" class="flex flex-col gap-2.5"></div>
+  </section>
 
-{{ n.claimed }} of {{ n.total }} claimed
-Answer This Call
-Shared Ministry Calendar
-Rehearsals, service shifts, and events across your teams.
+  <!-- ROSTER -->
+  <section class="flex flex-col gap-5">
+    <div class="flex items-end justify-between gap-4 flex-wrap">
+      <div>
+        <h2 class="font-display font-extrabold text-[22px] tracking-tight mb-1">Who's Serving This Week</h2>
+        <p class="text-sm text-slate-500">Volunteer roster across every ministry team.</p>
+      </div>
+      <div id="rosterViewGroup" class="flex gap-1.5 bg-slate-100 p-1 rounded-lg">
+        <button data-view="table" class="view-btn text-[13px] font-bold px-3.5 py-2 rounded-md">Table</button>
+        <button data-view="cards" class="view-btn text-[13px] font-bold px-3.5 py-2 rounded-md">Cards</button>
+      </div>
+    </div>
+    <div id="rosterTable" class="bg-white border border-slate-200 rounded-2xl overflow-hidden"></div>
+    <div id="rosterCards" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </section>
 
-Request Shift Swap
-Sync to My Calendar
-{{ t.name }}
-{{ e.month }}
-{{ e.day }}
-{{ e.title }}
-{{ e.ministry }}
-{{ e.time }} · {{ e.location }}
+</main>
 
-Who's Serving This Week
-Volunteer roster across every ministry team.
+<!-- FOOTER -->
+<footer class="bg-brand-50 border-t border-brand-100 mt-auto">
+  <div class="max-w-[1400px] mx-auto px-6 md:px-12 py-10 flex items-center justify-between gap-6 flex-wrap">
+    <div class="flex items-center gap-3">
+      <div class="w-[30px] h-[30px] rounded-lg bg-brand-600 flex items-center justify-center text-white font-display font-extrabold text-[11.5px]">YC</div>
+      <div>
+        <div class="font-display font-extrabold text-[15px]">Your Call</div>
+        <div class="text-[12.5px] text-slate-500">Free to share across Christian communities and churches.</div>
+      </div>
+    </div>
+    <div class="flex gap-7 text-sm font-semibold">
+      <a href="#" class="text-brand-600 hover:text-brand-700">About</a>
+      <a href="#" class="text-brand-600 hover:text-brand-700">Privacy</a>
+      <a href="#" class="text-brand-600 hover:text-brand-700">Contact</a>
+    </div>
+  </div>
+</footer>
 
-Cards
-Table
-Volunteer
-Role
-Ministry
-Shift
-Status
-{{ r.initials }}
-{{ r.name }}
-{{ r.role }}
-{{ r.ministry }}
-{{ r.shift }}
-{{ r.status }}
-{{ r.initials }}
-{{ r.name }}
-{{ r.role }} · {{ r.ministry }}
-{{ r.shift }}
-{{ r.status }}
-YC
-Your Call
-Free to share across Christian communities and churches.
-About
-Privacy
-Contact
+<script>
+const tint = (hue) => `background:oklch(93% 0.045 ${hue});color:oklch(35% 0.13 ${hue})`;
+const solid = (hue) => `background:oklch(55% 0.14 ${hue})`;
+
+const needsData = [
+  { title:'Need 2 Drivers for Outreach', desc:'Transport for the downtown food outreach this Saturday morning.', category:'Outreach', catHue:70, urgency:'Urgent', urgRank:0, urgHue:25, claimed:3, total:5 },
+  { title:'100 Packed Lunches Needed', desc:'Bagged lunches for the community meal program, drop-off Friday.', category:'Hospitality', catHue:190, urgency:'Medium', urgRank:1, urgHue:70, claimed:62, total:100 },
+  { title:'Tech Team Cable Request', desc:'XLR and HDMI cables needed before Sunday sound check.', category:'Tech', catHue:240, urgency:'Low', urgRank:2, urgHue:260, claimed:1, total:3 },
+  { title:'Youth Retreat Chaperones', desc:'Overnight chaperones for the fall youth retreat, Aug 14-16.', category:'Youth', catHue:300, urgency:'Urgent', urgRank:0, urgHue:25, claimed:2, total:6 },
+];
+
+const eventsData = [
+  { day:'27', month:'Jul', time:'6:30 PM', title:'Worship Team Rehearsal', ministry:'Worship', catHue:265, location:'Sanctuary' },
+  { day:'28', month:'Jul', time:'7:00 PM', title:'Youth Group Night', ministry:'Youth', catHue:300, location:'Fellowship Hall' },
+  { day:'29', month:'Jul', time:'6:00 PM', title:'Tech Team Training', ministry:'Tech', catHue:240, location:'Sound Booth' },
+  { day:'01', month:'Aug', time:'8:00 AM', title:'Greeter Setup', ministry:'Hospitality', catHue:190, location:'Main Lobby' },
+  { day:'02', month:'Aug', time:'9:00 AM', title:'Sunday Worship Gathering', ministry:'Worship', catHue:265, location:'Sanctuary' },
+  { day:'02', month:'Aug', time:'11:30 AM', title:'Outreach Day Send-Off', ministry:'Outreach', catHue:70, location:'Parking Lot' },
+];
+
+const rosterData = [
+  { initials:'JR', name:'Jordan Reyes', role:'Worship Leader', ministry:'Worship', catHue:265, shift:'Sun 8:30 AM', status:'Confirmed', statusHue:150 },
+  { initials:'AK', name:'Amara Khoury', role:'Sound Engineer', ministry:'Tech', catHue:240, shift:'Sun 8:00 AM', status:'Confirmed', statusHue:150 },
+  { initials:'DP', name:'Devon Park', role:'Youth Small Group', ministry:'Youth', catHue:300, shift:'Wed 7:00 PM', status:'Pending', statusHue:70 },
+  { initials:'LM', name:'Lena Morales', role:'Greeter', ministry:'Hospitality', catHue:190, shift:'Sun 8:00 AM', status:'Confirmed', statusHue:150 },
+  { initials:'TS', name:'Theo Sanders', role:'Outreach Driver', ministry:'Outreach', catHue:70, shift:'Sat 9:00 AM', status:'Pending', statusHue:70 },
+  { initials:'NB', name:'Nia Brooks', role:'Nursery Lead', ministry:'Hospitality', catHue:190, shift:'Sun 8:45 AM', status:'Confirmed', statusHue:150 },
+];
+
+let needsSort = 'urgency';
+let calendarTab = 'All';
+let rosterView = 'table';
+
+function renderNeeds() {
+  const sorted = [...needsData].sort((a,b) => needsSort === 'urgency'
+    ? a.urgRank - b.urgRank
+    : (a.claimed/a.total) - (b.claimed/b.total));
+  document.getElementById('needsGrid').innerHTML = sorted.map(n => `
+    <div class="bg-white border border-slate-200 rounded-2xl p-5.5 flex flex-col gap-3.5 shadow-sm">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full" style="${tint(n.catHue)}">${n.category}</span>
+        <span class="text-[11px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full" style="${tint(n.urgHue)}">${n.urgency}</span>
+      </div>
+      <div>
+        <h3 class="text-[16px] font-bold mb-1">${n.title}</h3>
+        <p class="text-[13px] text-slate-500 leading-snug">${n.desc}</p>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <div class="h-[7px] rounded-full bg-slate-100 overflow-hidden">
+          <div class="h-full rounded-full" style="width:${Math.round(n.claimed/n.total*100)}%;${solid(n.catHue)}"></div>
+        </div>
+        <span class="text-xs font-semibold text-slate-500">${n.claimed} of ${n.total} claimed</span>
+      </div>
+      <button class="mt-1 bg-brand-600 text-white font-bold text-[13.5px] py-2.5 rounded-lg hover:bg-brand-700">Answer This Call</button>
+    </div>
+  `).join('');
+  document.querySelectorAll('.sort-btn').forEach(b => {
+    const active = b.dataset.sort === needsSort;
+    b.className = 'sort-btn text-[13px] font-bold px-3.5 py-2 rounded-md ' + (active ? 'bg-brand-600 text-white' : 'text-slate-600');
+  });
+}
+
+function renderCalendar() {
+  const tabs = ['All','Worship','Youth','Tech','Hospitality'];
+  document.getElementById('calendarTabs').innerHTML = tabs.map(t => {
+    const active = t === calendarTab;
+    return `<button data-tab="${t}" class="tab-btn text-[13px] font-bold px-4 py-2.5 rounded-full ${active ? 'bg-brand-600 text-white' : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50'}">${t}</button>`;
+  }).join('');
+  const filtered = eventsData.filter(e => calendarTab === 'All' || e.ministry === calendarTab);
+  document.getElementById('eventsList').innerHTML = filtered.map(e => `
+    <div class="flex items-center gap-5 bg-white border border-slate-200 rounded-xl px-5 py-4">
+      <div class="w-[52px] flex-none text-center bg-slate-50 rounded-lg py-1.5">
+        <div class="text-[10.5px] font-bold uppercase tracking-wide text-slate-500">${e.month}</div>
+        <div class="font-display font-extrabold text-lg">${e.day}</div>
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <h4 class="text-[15px] font-bold">${e.title}</h4>
+          <span class="text-[10.5px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full" style="${tint(e.catHue)}">${e.ministry}</span>
+        </div>
+        <p class="mt-1 text-[13px] text-slate-500">${e.time} · ${e.location}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderRoster() {
+  document.querySelectorAll('.view-btn').forEach(b => {
+    const active = b.dataset.view === rosterView;
+    b.className = 'view-btn text-[13px] font-bold px-3.5 py-2 rounded-md ' + (active ? 'bg-brand-600 text-white' : 'text-slate-600');
+  });
+  document.getElementById('rosterTable').classList.toggle('hidden', rosterView !== 'table');
+  document.getElementById('rosterCards').classList.toggle('hidden', rosterView !== 'cards');
+
+  document.getElementById('rosterTable').innerHTML = `
+    <div class="grid grid-cols-[2fr_1.4fr_1.2fr_1.4fr_1fr] px-5.5 py-3 bg-slate-50 text-[11.5px] font-bold uppercase tracking-wide text-slate-500">
+      <span>Volunteer</span><span>Role</span><span>Ministry</span><span>Shift</span><span>Status</span>
+    </div>
+    ${rosterData.map(r => `
+      <div class="grid grid-cols-[2fr_1.4fr_1.2fr_1.4fr_1fr] items-center px-5.5 py-3.5 border-t border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full flex-none flex items-center justify-center font-bold text-[11.5px]" style="${tint(r.catHue)}">${r.initials}</div>
+          <span class="text-sm font-semibold">${r.name}</span>
+        </div>
+        <span class="text-[13.5px] text-slate-700">${r.role}</span>
+        <span class="text-[13.5px] text-slate-500">${r.ministry}</span>
+        <span class="text-[13.5px] text-slate-500">${r.shift}</span>
+        <span class="text-[11.5px] font-bold px-2.5 py-1 rounded-full w-fit" style="${tint(r.statusHue)}">${r.status}</span>
+      </div>
+    `).join('')}
+  `;
+
+  document.getElementById('rosterCards').innerHTML = rosterData.map(r => `
+    <div class="bg-white border border-slate-200 rounded-xl p-4.5 flex flex-col gap-2.5">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-full flex-none flex items-center justify-center font-bold text-xs" style="${tint(r.catHue)}">${r.initials}</div>
+        <div>
+          <div class="text-sm font-bold">${r.name}</div>
+          <div class="text-[12.5px] text-slate-500">${r.role} · ${r.ministry}</div>
+        </div>
+      </div>
+      <div class="flex items-center justify-between">
+        <span class="text-[12.5px] text-slate-500">${r.shift}</span>
+        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full" style="${tint(r.statusHue)}">${r.status}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+document.getElementById('needsSortGroup').addEventListener('click', e => {
+  const btn = e.target.closest('.sort-btn'); if (!btn) return;
+  needsSort = btn.dataset.sort; renderNeeds();
+});
+document.getElementById('calendarTabs').addEventListener('click', e => {
+  const btn = e.target.closest('.tab-btn'); if (!btn) return;
+  calendarTab = btn.dataset.tab; renderCalendar();
+});
+document.getElementById('rosterViewGroup').addEventListener('click', e => {
+  const btn = e.target.closest('.view-btn'); if (!btn) return;
+  rosterView = btn.dataset.view; renderRoster();
+});
+
+renderNeeds(); renderCalendar(); renderRoster();
+</script>
+</body>
+</html>
